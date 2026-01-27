@@ -678,12 +678,13 @@ impl Enum {
                     {
                         write!(out, " {note}");
                     }
-                    write!(out, " {tag_name}");
+//                    write!(out, " {tag_name}");
 
                     if config.cpp_compatible_c() {
                         out.new_line();
                         out.write("#ifdef __cplusplus");
                         out.new_line();
+                        write!(out, " {tag_name}");
                         write!(out, "  : {prim}");
                         out.new_line();
                         out.write("#endif // __cplusplus");
